@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hope Against Hunger | End World Hunger</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      color: #2d3748;
+      line-height: 1.6;
+      background-color: #f7fafc;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 5%;
+      background: #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #2b6cb0;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4a5568;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #2b6cb0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: #dd6b20;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #c05621;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #2b6cb0;
+      border: 2px solid #2b6cb0;
+    }
+
+    .btn-secondary:hover {
+      background-color: #ebf8ff;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), 
+                  url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #ffffff;
+      text-align: center;
+      padding: 7rem 1.5rem 6rem;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3.25rem;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2.25rem;
+      color: #e2e8f0;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Stats Bar */
+    .stats {
+      background-color: #2b6cb0;
+      color: #ffffff;
+      padding: 3rem 5%;
+    }
+
+    .stats-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.75rem;
+      font-weight: 800;
+      color: #fbd38d;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      color: #e2e8f0;
+      margin-top: 0.25rem;
+    }
+
+    /* Initiatives Section */
+    .initiatives {
+      padding: 5rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.25rem;
+      color: #1a202c;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: #718096;
+      font-size: 1.1rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-body {
+      padding: 2rem;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      color: #2d3748;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: #718096;
+      font-size: 0.975rem;
+    }
+
+    /* Donation Tiers Section */
+    .impact {
+      background-color: #edf2f7;
+      padding: 5rem 5%;
+    }
+
+    .donation-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tier-card {
+      background: #ffffff;
+      padding: 2.5rem 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      border: 2px solid transparent;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .tier-card.featured {
+      border-color: #dd6b20;
+      position: relative;
+    }
+
+    .tier-amount {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #2b6cb0;
+      margin-bottom: 0.5rem;
+    }
+
+    .tier-card p {
+      color: #4a5568;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #1a202c;
+      color: #a0aec0;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      font-size: 0.875rem;
+    }
+
+    footer a {
+      color: #e2e8f0;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">HopeAgainstHunger</div>
+    <ul class="nav-links">
+      <li><a href="#mission">Our Mission</a></li>
+      <li><a href="#impact">Your Impact</a></li>
+      <li><a href="#donate" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">Donate Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>No One Should Go To Bed Hungry</h1>
+      <p>Millions of children and families face severe food insecurity every day. Together, we can deliver emergency food aid, sustainable farming tools, and hope.</p>
+      <div class="hero-buttons">
+        <a href="#donate" class="btn btn-primary">Feed a Family Today</a>
+        <a href="#mission" class="btn btn-secondary">Learn Our Mission</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Statistics -->
+  <section class="stats">
+    <div class="stats-container">
+      <div>
+        <div class="stat-number">783M</div>
+        <div class="stat-label">People facing chronic hunger worldwide</div>
+      </div>
+      <div>
+        <div class="stat-number">1 in 10</div>
+        <div class="stat-label">Global population undernourished</div>
+      </div>
+      <div>
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Solvable with immediate action</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Initiatives Section -->
+  <section class="initiatives" id="mission">
+    <div class="section-title">
+      <h2>How We Fight World Hunger</h2>
+      <p>A multi-pronged approach to solving both immediate food crises and root causes.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-body">
+          <h3>Emergency Relief</h3>
+          <p>Delivering nutritious meal packs, clean water, and medical supplies directly to communities in crisis zones.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h3>Sustainable Farming</h3>
+          <p>Providing local farmers with drought-resistant seeds, modern equipment, and training for long-term food security.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h3>School Meal Programs</h3>
+          <p>Feeding children in schools to boost attendance, support health, and empower the next generation out of poverty.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact & Donation Tiers -->
+  <section class="impact" id="donate">
+    <div class="section-title">
+      <h2>Your Donation Makes an Immediate Impact</h2>
+      <p>Choose an amount to help provide life-saving food assistance today.</p>
+    </div>
+    <div class="donation-grid">
+      <div class="tier-card">
+        <div class="tier-amount">$25</div>
+        <p>Provides 50 nutritious meals to children in need.</p>
+        <a href="#" class="btn btn-secondary" style="width: 100%;">Donate $25</a>
+      </div>
+      <div class="tier-card featured">
+        <div class="tier-amount">$50</div>
+        <p>Feeds a family of four emergency food for an entire month.</p>
+        <a href="#" class="btn btn-primary" style="width: 100%;">Donate $50</a>
+      </div>
+      <div class="tier-card">
+        <div class="tier-amount">$100</div>
+        <p>Supplies a small community with sustainable farming seeds and tools.</p>
+        <a href="#" class="btn btn-secondary" style="width: 100%;">Donate $100</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Hope Against Hunger. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
